@@ -1,0 +1,751 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type LType from 'leaflet';
+import { Loader2 } from 'lucide-react';
+import { MapControlsOverlay } from '@/components/shared/map-controls-overlay';
+import {
+  INDONESIA_MAP_BOUNDS,
+  MAP_MAX_ZOOM,
+  MAP_TILE_MAX_NATIVE_ZOOM,
+  MAP_ZOOM_DELTA,
+  MAP_ZOOM_SNAP,
+} from '@/lib/peta/map-bounds';
+import { attachPinchZoomListeners } from '@/lib/peta/map-gesture';
+import {
+  DEFAULT_MAP_TILE_MODE,
+  MAP_TILE_URLS,
+  matchGpsTrailToRoads,
+  ROUTE_SOURCE_LABELS,
+  sampleDirectionArrows,
+  sliceRouteSegmentOnPolyline,
+  type MapTileMode,
+  type ResolvedSalesRoute,
+  type RouteWaypoint,
+} from '@/lib/peta/road-routing';
+import {
+  formatDurasiKerja,
+  haversineDistanceKm,
+  isValidLatitudeLongitude,
+  ROUTE_STOP_STATUS_LABELS,
+  type AnalyzedRouteStopRecord,
+  type RouteStopRecord,
+  type TrafficSegmentRecord,
+} from '@/services/sales-logic';
+import type {
+  SalesGpsPointRecord,
+  SalesVisitRecord,
+} from '@/types/blueprint';
+
+export interface ManagementRouteMapProps {
+  trailPoints: readonly SalesGpsPointRecord[];
+  stops: ReadonlyArray<RouteStopRecord | AnalyzedRouteStopRecord>;
+  plannedVisits: readonly SalesVisitRecord[];
+  trafficSegments?: readonly TrafficSegmentRecord[];
+  radiusMeters: number;
+  highlightedLegIndex?: number | null;
+  focusedLocation?: { lat: number; lon: number; label?: string; token: number } | null;
+  onRouteResolved?: (route: ResolvedSalesRoute | null, loading: boolean) => void;
+}
+
+function escapeHtml(raw: string): string {
+  return raw
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+}
+
+function formatTimeWib(iso: string): string {
+  try {
+    return new Intl.DateTimeFormat('id-ID', {
+      hour: '2-digit',
+      minute: '2-digit',
+      timeZone: 'Asia/Jakarta',
+    }).format(new Date(iso));
+  } catch {
+    return iso.slice(11, 16);
+  }
+}
+
+function buildArrowIcon(L: typeof LType, bearingDeg: number, color: string): LType.DivIcon {
+  return L.divIcon({
+    className: '',
+    iconSize: [18, 18],
+    iconAnchor: [9, 9],
+    html: `<div style="width:18px;height:18px;display:flex;align-items:center;justify-content:center;transform:rotate(${Math.round(bearingDeg)}deg);pointer-events:none;">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M8 2L13 12L8 9.5L3 12L8 2Z" fill="${color}" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round"/>
+      </svg>
+    </div>`,
+  });
+}
+
+function findNearestStopLabel(
+  lat: number,
+  lon: number,
+  stops: readonly RouteStopRecord[],
+): string | null {
+  let best: { label: string; distSq: number } | null = null;
+  for (const s of stops) {
+    const dLat = s.latitude - lat;
+    const dLon = s.longitude - lon;
+    const distSq = dLat * dLat + dLon * dLon;
+    if (distSq <= 0.00001 && (!best || distSq < best.distSq)) {
+      best = { label: `#${s.urutan} ${s.matchedLabel}`, distSq };
+    }
+  }
+  return best?.label ?? null;
+}
+
+export function ManagementRouteMap({
+  trailPoints,
+  stops,
+  plannedVisits,
+  trafficSegments = [],
+  radiusMeters,
+  highlightedLegIndex = null,
+  focusedLocation = null,
+  onRouteResolved,
+}: ManagementRouteMapProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const mapRef = useRef<LType.Map | null>(null);
+  const tileLayerRef = useRef<LType.TileLayer | null>(null);
+  const layerGroupRef = useRef<LType.LayerGroup | null>(null);
+  const leafletRef = useRef<typeof LType | null>(null);
+  const onRouteResolvedRef = useRef(onRouteResolved);
+  onRouteResolvedRef.current = onRouteResolved;
+
+  const [mapReady, setMapReady] = useState(false);
+  const [isFullView, setIsFullView] = useState(false);
+  const [tileMode, setTileMode] = useState<MapTileMode>(DEFAULT_MAP_TILE_MODE);
+  const tileModeRef = useRef<MapTileMode>(DEFAULT_MAP_TILE_MODE);
+  tileModeRef.current = tileMode;
+  const [zoomState, setZoomState] = useState({
+    zoom: 12,
+    minZoom: 4,
+    maxZoom: MAP_MAX_ZOOM,
+  });
+  const [resolvedRoute, setResolvedRoute] = useState<ResolvedSalesRoute | null>(null);
+  const [routeLoading, setRouteLoading] = useState(false);
+
+  const syncZoomState = useCallback(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    setZoomState({
+      zoom: map.getZoom(),
+      minZoom: map.getMinZoom(),
+      maxZoom: map.getMaxZoom(),
+    });
+  }, []);
+
+  const sortedTrail = useMemo(
+    () =>
+      [...trailPoints]
+        .filter((p) => isValidLatitudeLongitude(p.latitude, p.longitude))
+        .sort((a, b) => a.timestampIso.localeCompare(b.timestampIso)),
+    [trailPoints],
+  );
+
+  // Kunci stabil agar re-render tidak memicu fetch ulang rute jalan
+  const trailSignature = useMemo(
+    () =>
+      sortedTrail
+        .map((p) => `${p.latitude.toFixed(5)},${p.longitude.toFixed(5)},${p.timestampIso}`)
+        .join('|'),
+    [sortedTrail],
+  );
+
+  // Ambil rute jalan sebenarnya (OSRM Map Matching dengan fallback OSRM Route)
+  useEffect(() => {
+    if (sortedTrail.length < 2) {
+      setResolvedRoute(null);
+      setRouteLoading(false);
+      onRouteResolvedRef.current?.(null, false);
+      return;
+    }
+
+    const controller = new AbortController();
+    let active = true;
+    setRouteLoading(true);
+    onRouteResolvedRef.current?.(null, true);
+
+    const waypoints: RouteWaypoint[] = sortedTrail.map((pt, idx) => {
+      const stopLabel = findNearestStopLabel(pt.latitude, pt.longitude, stops);
+      return {
+        latitude: pt.latitude,
+        longitude: pt.longitude,
+        timestampIso: pt.timestampIso,
+        label:
+          stopLabel ??
+          `${formatTimeWib(pt.timestampIso)} WIB${idx === 0 ? ' (Mulai)' : idx === sortedTrail.length - 1 ? ' (Akhir)' : ''}`,
+      };
+    });
+
+    matchGpsTrailToRoads(waypoints, { signal: controller.signal })
+      .then((result) => {
+        if (!active) return;
+        setResolvedRoute(result);
+        setRouteLoading(false);
+        onRouteResolvedRef.current?.(result, false);
+      })
+      .catch(() => {
+        if (!active) return;
+        setRouteLoading(false);
+        onRouteResolvedRef.current?.(null, false);
+      });
+
+    return () => {
+      active = false;
+      controller.abort();
+    };
+  }, [trailSignature]);
+
+  const applyTileLayer = useCallback((mode: MapTileMode) => {
+    const L = leafletRef.current;
+    const map = mapRef.current;
+    if (!L || !map) return;
+    if (tileLayerRef.current) {
+      map.removeLayer(tileLayerRef.current);
+      tileLayerRef.current = null;
+    }
+    const isDark = document.documentElement.classList.contains('dark');
+    const preset = MAP_TILE_URLS[mode];
+    const darkTileClass =
+      isDark && preset.invertDark
+        ? 'invert hue-rotate-180 brightness-[0.88] contrast-[0.95] saturate-[0.7]'
+        : '';
+    tileLayerRef.current = L.tileLayer(isDark ? preset.dark : preset.light, {
+      maxNativeZoom: Math.min(MAP_TILE_MAX_NATIVE_ZOOM, preset.maxZoom),
+      maxZoom: MAP_MAX_ZOOM,
+      className: darkTileClass,
+    }).addTo(map);
+  }, []);
+
+  const drawOverlays = useCallback(() => {
+    const L = leafletRef.current;
+    const map = mapRef.current;
+    const group = layerGroupRef.current;
+    if (!L || !map || !group) return;
+    group.clearLayers();
+
+    const boundsPoints: Array<[number, number]> = [];
+    const rawLatLngs: Array<[number, number]> = sortedTrail.map((p) => [
+      p.latitude,
+      p.longitude,
+    ]);
+    for (const pt of rawLatLngs) boundsPoints.push(pt);
+
+    const routeCoords =
+      resolvedRoute && resolvedRoute.coordinates.length >= 2
+        ? resolvedRoute.coordinates
+        : rawLatLngs;
+    const isStraightFallback = !resolvedRoute || resolvedRoute.source === 'straight';
+
+    // 1. Garis rute jalan sebenarnya (casing putih/gelap tipis + jalur utama tegas)
+    if (routeCoords.length >= 2) {
+      const mainColor =
+        resolvedRoute?.source === 'osrm_match'
+          ? '#2563eb'
+          : resolvedRoute?.source === 'osrm_route'
+            ? '#0284c7'
+            : '#64748b';
+
+      if (!isStraightFallback) {
+        L.polyline(routeCoords, {
+          color: '#ffffff',
+          weight: 7,
+          opacity: 0.72,
+          lineCap: 'round',
+          lineJoin: 'round',
+        }).addTo(group);
+      }
+
+      const routeLine = L.polyline(routeCoords, {
+        color: mainColor,
+        weight: isStraightFallback ? 3 : 4.5,
+        opacity: isStraightFallback ? 0.75 : 0.92,
+        dashArray: isStraightFallback ? '8, 7' : undefined,
+        lineCap: 'round',
+        lineJoin: 'round',
+      }).addTo(group);
+
+      if (resolvedRoute) {
+        routeLine.bindPopup(
+          `<div style="font-size:12px;line-height:1.45;">
+            <strong>${escapeHtml(ROUTE_SOURCE_LABELS[resolvedRoute.source])}</strong><br/>
+            Koridor: ${escapeHtml(resolvedRoute.primaryRouteLabel)}<br/>
+            Jarak: <strong>${resolvedRoute.distanceKm.toFixed(1).replace('.', ',')} km</strong>
+          </div>`,
+        );
+      }
+
+      // Panah arah perjalanan sepanjang jalan
+      if (!isStraightFallback) {
+        const arrows = sampleDirectionArrows(routeCoords, 7);
+        for (const arrow of arrows) {
+          L.marker([arrow.latitude, arrow.longitude], {
+            icon: buildArrowIcon(L, arrow.bearingDeg, mainColor),
+            interactive: false,
+            zIndexOffset: 250,
+          }).addTo(group);
+        }
+      }
+    }
+
+    // 1b. Sorot segmen tertentu ketika dipilih dari panel koridor di bawah
+    const activeLeg =
+      highlightedLegIndex !== null && resolvedRoute?.legs[highlightedLegIndex]
+        ? resolvedRoute.legs[highlightedLegIndex]
+        : null;
+    if (activeLeg && activeLeg.coordinates.length >= 2) {
+      L.polyline(activeLeg.coordinates, {
+        color: '#ffffff',
+        weight: 9,
+        opacity: 0.9,
+        lineCap: 'round',
+        lineJoin: 'round',
+      }).addTo(group);
+      L.polyline(activeLeg.coordinates, {
+        color: '#d97706',
+        weight: 6,
+        opacity: 1,
+        lineCap: 'round',
+        lineJoin: 'round',
+      })
+        .bindPopup(
+          `<div style="font-size:12px;line-height:1.4;">
+            <strong>Segmen ${activeLeg.index + 1}: ${escapeHtml(activeLeg.fromLabel)} → ${escapeHtml(activeLeg.toLabel)}</strong><br/>
+            via ${escapeHtml(activeLeg.primaryRouteLabel)}<br/>
+            Jarak: ${activeLeg.distanceKm.toFixed(1).replace('.', ',')} km
+          </div>`,
+        )
+        .addTo(group);
+    }
+
+    // 1c. Segmen macet / bergerak lambat mengikuti potongan rute jalan dengan warna merah solid
+    if (trafficSegments.length > 0 && routeCoords.length >= 2) {
+      const trailCumKm: number[] = [0];
+      let trailTotalKm = 0;
+      for (let i = 1; i < sortedTrail.length; i += 1) {
+        const prevPt = sortedTrail[i - 1]!;
+        const currPt = sortedTrail[i]!;
+        trailTotalKm += haversineDistanceKm(
+          prevPt.latitude,
+          prevPt.longitude,
+          currPt.latitude,
+          currPt.longitude,
+        );
+        trailCumKm.push(trailTotalKm);
+      }
+
+      const resolveTrailHint = (iso: string, lat: number, lon: number): number | undefined => {
+        if (trailTotalKm <= 0 || sortedTrail.length < 2) return undefined;
+        let idx = sortedTrail.findIndex((p) => p.timestampIso === iso);
+        if (idx === -1) {
+          let bestDist = Number.POSITIVE_INFINITY;
+          for (let i = 0; i < sortedTrail.length; i += 1) {
+            const d = haversineDistanceKm(
+              lat,
+              lon,
+              sortedTrail[i]!.latitude,
+              sortedTrail[i]!.longitude,
+            );
+            if (d < bestDist) {
+              bestDist = d;
+              idx = i;
+            }
+          }
+        }
+        return idx >= 0 ? trailCumKm[idx]! / trailTotalKm : undefined;
+      };
+
+      for (const seg of trafficSegments) {
+        if (seg.coordinates.length < 2) continue;
+        const slowRouteCoords = isStraightFallback
+          ? seg.coordinates
+          : sliceRouteSegmentOnPolyline(
+              routeCoords,
+              [seg.startLat, seg.startLon],
+              [seg.endLat, seg.endLon],
+              {
+                startProgressHint: resolveTrailHint(seg.startIso, seg.startLat, seg.startLon),
+                endProgressHint: resolveTrailHint(seg.endIso, seg.endLat, seg.endLon),
+                fallbackCoords: seg.coordinates,
+              },
+            );
+
+        if (!isStraightFallback) {
+          L.polyline(slowRouteCoords, {
+            color: '#ffffff',
+            weight: 7.5,
+            opacity: 0.85,
+            lineCap: 'round',
+            lineJoin: 'round',
+          }).addTo(group);
+        }
+        L.polyline(slowRouteCoords, {
+          color: '#dc2626',
+          weight: isStraightFallback ? 3.5 : 5,
+          opacity: 0.98,
+          lineCap: 'round',
+          lineJoin: 'round',
+        })
+          .bindPopup(
+            `<div style="font-size:12px;line-height:1.45;">
+              <strong style="color:#dc2626;">Terdeteksi Macet / Bergerak Lambat</strong><br/>
+              Waktu: ${formatTimeWib(seg.startIso)} – ${formatTimeWib(seg.endIso)} WIB<br/>
+              Durasi: <strong>${escapeHtml(formatDurasiKerja(seg.durasiMenit))}</strong> · Jarak: ${seg.jarakMeter} m<br/>
+              Kecepatan rata-rata: <strong>${seg.avgSpeedKmh.toFixed(1).replace('.', ',')} km/jam</strong>
+            </div>`,
+          )
+          .addTo(group);
+      }
+    }
+
+    // 2. Titik breadcrumb GPS mentah agar verifikasi akurasi tetap transparan
+    for (let i = 0; i < sortedTrail.length; i += 1) {
+      const pt = sortedTrail[i]!;
+      const isStart = i === 0;
+      const isEnd = i === sortedTrail.length - 1 && sortedTrail.length > 1;
+      const offlineNote = pt.isOfflineQueued
+        ? `<br/><span style="color:#b45309;font-weight:600;">Riwayat Offline</span>${pt.syncedAtIso ? ` (sync ${formatTimeWib(pt.syncedAtIso)} WIB)` : ' (menunggu sync)'}`
+        : '';
+      if (isStart || isEnd) {
+        const bg = isStart ? '#16a34a' : '#0f172a';
+        const label = isStart ? 'M' : 'A';
+        const title = isStart ? 'Titik Mulai' : 'Titik Terakhir';
+        L.marker([pt.latitude, pt.longitude], {
+          icon: L.divIcon({
+            className: '',
+            iconSize: [24, 24],
+            iconAnchor: [12, 12],
+            html: `<div style="width:24px;height:24px;border-radius:9999px;background:${bg};color:#fff;font-weight:700;font-size:11px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);">${label}</div>`,
+          }),
+          zIndexOffset: 300,
+        })
+          .bindPopup(
+            `<div style="font-size:12px;"><strong>${title} (${formatTimeWib(pt.timestampIso)} WIB)</strong><br/>Sumber: ${escapeHtml(pt.source)}${offlineNote}<br/>${pt.latitude.toFixed(5)}, ${pt.longitude.toFixed(5)}</div>`,
+          )
+          .addTo(group);
+      } else {
+        L.circleMarker([pt.latitude, pt.longitude], {
+          radius: pt.isOfflineQueued ? 4.5 : pt.source === 'session' ? 3 : 4.5,
+          color: pt.isOfflineQueued ? '#b45309' : '#1e3a8a',
+          fillColor: pt.isOfflineQueued
+            ? '#f59e0b'
+            : pt.source === 'presensi'
+              ? '#16a34a'
+              : '#60a5fa',
+          fillOpacity: 0.9,
+          weight: 1,
+        })
+          .bindPopup(
+            `<div style="font-size:12px;"><strong>${formatTimeWib(pt.timestampIso)} WIB</strong><br/>Sumber: ${escapeHtml(pt.source)}${offlineNote}<br/>${pt.latitude.toFixed(5)}, ${pt.longitude.toFixed(5)}</div>`,
+          )
+          .addTo(group);
+      }
+    }
+
+    // 3. Target rencana kunjungan (ring outline emas)
+    for (const visit of plannedVisits) {
+      if (!isValidLatitudeLongitude(visit.latitude, visit.longitude)) continue;
+      const pt: [number, number] = [visit.latitude!, visit.longitude!];
+      boundsPoints.push(pt);
+      L.circleMarker(pt, {
+        radius: 10,
+        color: '#b8941f',
+        fillColor: '#facc15',
+        fillOpacity: 0.25,
+        weight: 2,
+        dashArray: '4, 3',
+      })
+        .bindPopup(
+          `<div style="font-size:12px;"><strong>Rencana: ${escapeHtml(visit.klienNama)}</strong><br/>Jadwal: ${escapeHtml(visit.jamRencana)} WIB</div>`,
+        )
+        .addTo(group);
+    }
+
+    // 4. Area radius & marker titik singgah (stops + durasi)
+    for (const stop of stops) {
+      const pt: [number, number] = [stop.latitude, stop.longitude];
+      boundsPoints.push(pt);
+
+      const color =
+        stop.matchStatus === 'sesuai_rencana'
+          ? '#16a34a'
+          : stop.matchStatus === 'customer_baru'
+            ? '#0284c7'
+            : stop.matchStatus === 'klien_terdaftar'
+              ? '#d97706'
+              : stop.matchStatus === 'mangkir'
+                ? '#991b1b'
+                : '#ea580c';
+
+      L.circle(pt, {
+        radius: radiusMeters,
+        color,
+        fillColor: color,
+        fillOpacity: 0.14,
+        weight: 1.5,
+      }).addTo(group);
+
+      const icon = L.divIcon({
+        className: '',
+        iconSize: [30, 30],
+        iconAnchor: [15, 15],
+        html: `<div style="width:30px;height:30px;border-radius:9999px;background:${color};color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);">${stop.urutan}</div>`,
+      });
+
+      L.marker(pt, { icon, zIndexOffset: 400 })
+        .bindPopup(
+          `<div style="font-size:12px;line-height:1.45;">
+            <strong>Titik Singgah #${stop.urutan}</strong><br/>
+            ${escapeHtml(stop.matchedLabel)}<br/>
+            <span style="color:${color};font-weight:600;">${escapeHtml(ROUTE_STOP_STATUS_LABELS[stop.matchStatus])}</span><br/>
+            Waktu: ${formatTimeWib(stop.startIso)} – ${formatTimeWib(stop.endIso)} WIB<br/>
+            Durasi: <strong>${escapeHtml(formatDurasiKerja(stop.durasiMenit))}</strong> (${stop.pointCount} titik)
+          </div>`,
+        )
+        .addTo(group);
+    }
+
+    if (activeLeg && activeLeg.coordinates.length >= 2) {
+      map.fitBounds(L.latLngBounds(activeLeg.coordinates), { padding: [48, 48] });
+    } else if (routeCoords.length >= 2) {
+      map.fitBounds(L.latLngBounds([...boundsPoints, ...routeCoords]), { padding: [36, 36] });
+    } else if (boundsPoints.length === 1) {
+      map.setView(boundsPoints[0]!, 15);
+    } else if (boundsPoints.length > 1) {
+      map.fitBounds(L.latLngBounds(boundsPoints), { padding: [36, 36] });
+    }
+    syncZoomState();
+  }, [sortedTrail, stops, plannedVisits, trafficSegments, radiusMeters, resolvedRoute, highlightedLegIndex, syncZoomState]);
+
+  const handleFit = useCallback(() => {
+    const L = leafletRef.current;
+    const map = mapRef.current;
+    if (!L || !map) return;
+    const pts: Array<[number, number]> = [];
+    for (const p of sortedTrail) pts.push([p.latitude, p.longitude]);
+    for (const s of stops) pts.push([s.latitude, s.longitude]);
+    for (const v of plannedVisits) {
+      if (isValidLatitudeLongitude(v.latitude, v.longitude)) {
+        pts.push([v.latitude!, v.longitude!]);
+      }
+    }
+    if (resolvedRoute && resolvedRoute.coordinates.length >= 2) {
+      for (const c of resolvedRoute.coordinates) pts.push(c);
+    }
+    if (pts.length >= 2) {
+      map.fitBounds(L.latLngBounds(pts), { padding: [36, 36], animate: false });
+    } else if (pts.length === 1) {
+      map.setView(pts[0]!, 15, { animate: false });
+    } else {
+      map.fitBounds(
+        L.latLngBounds(
+          [INDONESIA_MAP_BOUNDS.south, INDONESIA_MAP_BOUNDS.west],
+          [INDONESIA_MAP_BOUNDS.north, INDONESIA_MAP_BOUNDS.east],
+        ),
+        { padding: [12, 12], animate: false },
+      );
+    }
+    syncZoomState();
+  }, [sortedTrail, stops, plannedVisits, resolvedRoute, syncZoomState]);
+
+  const handleExpandScope = useCallback(() => {
+    const L = leafletRef.current;
+    const map = mapRef.current;
+    if (!L || !map) return;
+    map.fitBounds(
+      L.latLngBounds(
+        [INDONESIA_MAP_BOUNDS.south, INDONESIA_MAP_BOUNDS.west],
+        [INDONESIA_MAP_BOUNDS.north, INDONESIA_MAP_BOUNDS.east],
+      ),
+      { padding: [12, 12], animate: false },
+    );
+    syncZoomState();
+  }, [syncZoomState]);
+
+  useEffect(() => {
+    let active = true;
+    import('leaflet')
+      .then((mod) => {
+        if (!active || !containerRef.current || mapRef.current) return;
+        const L = mod.default ?? mod;
+        leafletRef.current = L;
+        const map = L.map(containerRef.current, {
+          center: [-6.2088, 106.8456],
+          zoom: 12,
+          minZoom: 4,
+          maxZoom: MAP_MAX_ZOOM,
+          zoomSnap: MAP_ZOOM_SNAP,
+          zoomDelta: MAP_ZOOM_DELTA,
+          zoomControl: false,
+          attributionControl: false,
+          scrollWheelZoom: false,
+          touchZoom: true,
+          doubleClickZoom: true,
+        });
+        layerGroupRef.current = L.layerGroup().addTo(map);
+        mapRef.current = map;
+        map.on('zoomend', syncZoomState);
+        applyTileLayer(tileModeRef.current);
+        drawOverlays();
+        syncZoomState();
+        setMapReady(true);
+        window.setTimeout(() => {
+          if (active && mapRef.current) {
+            mapRef.current.invalidateSize();
+          }
+        }, 150);
+      })
+      .catch(() => {
+        // Abaikan kegagalan impor Leaflet sementara agar tidak memicu unhandled_rejection
+      });
+
+    return () => {
+      active = false;
+      if (mapRef.current) {
+        mapRef.current.remove();
+        mapRef.current = null;
+        tileLayerRef.current = null;
+        layerGroupRef.current = null;
+      }
+      setMapReady(false);
+    };
+  }, []);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    const map = mapRef.current;
+    const L = leafletRef.current;
+    if (!mapReady || !el || !map || !L) return;
+
+    return attachPinchZoomListeners({
+      element: el,
+      getZoom: () => map.getZoom(),
+      getMinZoom: () => map.getMinZoom(),
+      getMaxZoom: () => map.getMaxZoom(),
+      onZoomAroundClientPoint: (point, nextZoom) => {
+        const anchor = map.containerPointToLatLng(L.point(point.x, point.y));
+        map.setZoomAround(anchor, nextZoom, { animate: false });
+        syncZoomState();
+      },
+    });
+  }, [mapReady, syncZoomState]);
+
+  useEffect(() => {
+    if (!isFullView) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsFullView(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isFullView]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!mapReady || !map) return;
+    const timer = window.setTimeout(() => {
+      map.invalidateSize({ animate: false });
+      handleFit();
+    }, 90);
+    return () => window.clearTimeout(timer);
+  }, [isFullView, mapReady, handleFit]);
+
+  useEffect(() => {
+    if (!mapReady) return;
+    applyTileLayer(tileMode);
+  }, [mapReady, tileMode, applyTileLayer]);
+
+  useEffect(() => {
+    if (typeof document === 'undefined' || typeof MutationObserver === 'undefined') return;
+    const observer = new MutationObserver(() => {
+      applyTileLayer(tileModeRef.current);
+    });
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['class'],
+    });
+    return () => observer.disconnect();
+  }, [applyTileLayer]);
+
+  useEffect(() => {
+    drawOverlays();
+  }, [drawOverlays]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!mapReady || !map || !focusedLocation) return;
+    if (!isValidLatitudeLongitude(focusedLocation.lat, focusedLocation.lon)) return;
+    map.setView([focusedLocation.lat, focusedLocation.lon], Math.max(map.getZoom(), 17), {
+      animate: true,
+    });
+    syncZoomState();
+  }, [mapReady, focusedLocation, syncZoomState]);
+
+  return (
+    <div
+      data-full-view={isFullView ? 'true' : 'false'}
+      className={
+        isFullView
+          ? 'fixed inset-0 z-[1200] !m-0 h-dvh w-screen overflow-hidden bg-[var(--warna-permukaan-sekunder)]'
+          : 'relative overflow-hidden rounded-xl border border-[var(--warna-border)] bg-[var(--warna-latar)] aspect-[4/3] w-full sm:aspect-auto sm:h-[420px]'
+      }
+    >
+      <div
+        ref={containerRef}
+        data-zoom={zoomState.zoom.toFixed(2)}
+        data-min-zoom={zoomState.minZoom.toFixed(2)}
+        className="h-full w-full touch-none"
+        aria-label="Peta rekam jejak Sales Route mengikuti jalan sebenarnya untuk Manajemen"
+      />
+
+      <MapControlsOverlay
+        mapReady={mapReady}
+        isFullView={isFullView}
+        onToggleFullView={() => setIsFullView((prev) => !prev)}
+        onZoomIn={() => mapRef.current?.zoomIn(MAP_ZOOM_DELTA)}
+        onZoomOut={() => mapRef.current?.zoomOut(MAP_ZOOM_DELTA)}
+        canZoomIn={mapReady && zoomState.zoom < zoomState.maxZoom - 0.05}
+        canZoomOut={mapReady && zoomState.zoom > zoomState.minZoom + 0.05}
+        onFit={handleFit}
+        onExpandScope={handleExpandScope}
+        tileMode={tileMode}
+        onChangeTileMode={setTileMode}
+        testIdPrefix="route-map"
+        fitTitle="Fit rute & titik singgah"
+        expandScopeTitle="Perluas cakupan peta (Indonesia)"
+      />
+
+      {/* Indikator status pemetaan rute jalan */}
+      {(routeLoading || (resolvedRoute && resolvedRoute.coordinates.length >= 2)) && (
+        <div className="pointer-events-none absolute bottom-3 left-3 z-[400] flex max-w-[85%] items-center gap-1.5 rounded-md border border-[var(--warna-border)] bg-[var(--warna-permukaan)]/95 px-2.5 py-1 text-[11px] text-[var(--warna-teks-utama)] shadow-sm">
+          {routeLoading ? (
+            <>
+              <Loader2 className="h-3 w-3 animate-spin text-[var(--warna-aksen-emas)]" aria-hidden="true" />
+              <span>Mendeteksi rute jalan dari jejak GPS...</span>
+            </>
+          ) : resolvedRoute ? (
+            <>
+              <span
+                className={`h-2 w-2 shrink-0 rounded-full ${
+                  resolvedRoute.source === 'osrm_match'
+                    ? 'bg-blue-600'
+                    : resolvedRoute.source === 'osrm_route'
+                      ? 'bg-sky-600'
+                      : 'bg-slate-500'
+                }`}
+              />
+              <span className="truncate font-medium">
+                {resolvedRoute.source === 'straight'
+                  ? 'Garis lurus (rute jalan offline)'
+                  : resolvedRoute.primaryRouteLabel}
+              </span>
+            </>
+          ) : null}
+        </div>
+      )}
+    </div>
+  );
+}

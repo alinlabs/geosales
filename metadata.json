@@ -1,0 +1,12 @@
+{
+  "name": "geo mitra sales",
+  "description": "Halaman awal resmi PT Galaksi Mitra Gemilang (GMG) — pengadaan, direct sales, digital marketing, software \u0026 AI automation, serta OEM, White Label, dan pendampingan TKDN.",
+  "requestFramePermissions": [
+    "geolocation",
+    "camera",
+    "notifications"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
