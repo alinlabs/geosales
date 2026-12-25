@@ -1,0 +1,39 @@
+{
+  "id": "/developer",
+  "name": "Geo Mitra Sales Developer",
+  "short_name": "GMS Dev",
+  "description": "Portal developer internal Geo Mitra Sales (PT Galaksi Mitra Gemilang) untuk pemantauan traffic, log request, kontrol domain, dan status layanan.",
+  "lang": "id",
+  "dir": "ltr",
+  "start_url": "/developer",
+  "scope": "/developer",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#dc0003",
+  "background_color": "#ffffff",
+  "categories": [
+    "business",
+    "productivity",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "/icons/developer-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/developer-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/developer-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

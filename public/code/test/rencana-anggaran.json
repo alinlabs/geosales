@@ -1,0 +1,76 @@
+{
+  "deskripsi": "Seed pos rencana anggaran biaya dan target omzet 3 bulan.",
+  "diperbarui_pada": "2026-12-19T06:00:00.000Z",
+  "rencana_anggaran": [
+    {
+      "id": "bud-legal",
+      "mitra_id": "mitra-gmg",
+      "pos_anggaran": "Biaya Legal & Pajak",
+      "tipe": "biaya",
+      "keterangan": "Reaktivasi e-Faktur, konsultan pajak/notaris, penyesuaian KBLI OSS RBA.",
+      "anggaran_rp": 0,
+      "bulan_1_rp": 0,
+      "bulan_2_rp": 0,
+      "bulan_3_rp": 0,
+      "kustom": 0,
+      "dibuat_pada": "2026-12-01T08:00:00.000Z",
+      "diperbarui_pada": "2026-12-19T06:00:00.000Z"
+    },
+    {
+      "id": "bud-kantor",
+      "mitra_id": "mitra-gmg",
+      "pos_anggaran": "Biaya Kantor & Digital",
+      "tipe": "biaya",
+      "keterangan": "Sewa ruang komersial / VO zona komersial, domain, hosting, dan sistem internal.",
+      "anggaran_rp": 0,
+      "bulan_1_rp": 0,
+      "bulan_2_rp": 0,
+      "bulan_3_rp": 0,
+      "kustom": 0,
+      "dibuat_pada": "2026-12-01T08:00:00.000Z",
+      "diperbarui_pada": "2026-12-19T06:00:00.000Z"
+    },
+    {
+      "id": "bud-marketing",
+      "mitra_id": "mitra-gmg",
+      "pos_anggaran": "Biaya Pemasaran & Transport",
+      "tipe": "biaya",
+      "keterangan": "Pertemuan klien, sampel cetak/signage, serta mobilisasi survei lapangan.",
+      "anggaran_rp": 0,
+      "bulan_1_rp": 0,
+      "bulan_2_rp": 0,
+      "bulan_3_rp": 0,
+      "kustom": 0,
+      "dibuat_pada": "2026-12-01T08:00:00.000Z",
+      "diperbarui_pada": "2026-12-19T06:00:00.000Z"
+    },
+    {
+      "id": "bud-gaji",
+      "mitra_id": "mitra-gmg",
+      "pos_anggaran": "Gaji / Fee Tim Inti",
+      "tipe": "biaya",
+      "keterangan": "Skema lean operasional (komponen pokok minimal + skema komisi closing).",
+      "anggaran_rp": 0,
+      "bulan_1_rp": 0,
+      "bulan_2_rp": 0,
+      "bulan_3_rp": 0,
+      "kustom": 0,
+      "dibuat_pada": "2026-12-01T08:00:00.000Z",
+      "diperbarui_pada": "2026-12-19T06:00:00.000Z"
+    },
+    {
+      "id": "bud-omzet",
+      "mitra_id": "mitra-gmg",
+      "pos_anggaran": "Target Omzet (Revenue)",
+      "tipe": "target_omzet",
+      "keterangan": "Target penjualan kotor gabungan GMG Technology dan RuangKarya by GMG.",
+      "anggaran_rp": 0,
+      "bulan_1_rp": 0,
+      "bulan_2_rp": 0,
+      "bulan_3_rp": 0,
+      "kustom": 0,
+      "dibuat_pada": "2026-12-01T08:00:00.000Z",
+      "diperbarui_pada": "2026-12-19T06:00:00.000Z"
+    }
+  ]
+}

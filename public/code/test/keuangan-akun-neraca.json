@@ -1,0 +1,21 @@
+{
+  "deskripsi": "Seed data tabel keuangan_akun_neraca (saldo awal neraca per mitra_id). Tidak perlu file migrasi terpisah.",
+  "diperbarui_pada": "2026-12-24T07:26:00.000Z",
+  "keuangan_akun_neraca": [
+    {
+      "id": "neraca-mitra-gmg",
+      "mitra_id": "mitra-gmg",
+      "kas_bank_awal_rp": 0,
+      "persediaan_rp": 0,
+      "piutang_lain_rp": 0,
+      "aset_tetap_rp": 0,
+      "akumulasi_penyusutan_rp": 0,
+      "hutang_usaha_rp": 0,
+      "liabilitas_jangka_panjang_rp": 0,
+      "modal_disetor_rp": 0,
+      "laba_ditahan_rp": 0,
+      "updated_at_iso": "2026-12-24T07:26:00.000Z",
+      "updated_by_nama": "Sistem GMG"
+    }
+  ]
+}
