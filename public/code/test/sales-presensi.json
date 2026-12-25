@@ -1,0 +1,46 @@
+{
+  "deskripsi": "Sample data tabel sales_presensi (absensi geolokasi & foto tim sales per mitra_id) selaras 1:1 dengan schema.sql.",
+  "diperbarui_pada": "2026-12-25T07:00:00.000Z",
+  "sales_presensi": [
+    {
+      "id": "pres-sample-001",
+      "mitra_id": "mitra-gmg",
+      "user_id": "usr-temp-dev-sales",
+      "user_nama": "Sales Preview (Dev)",
+      "user_email": "sales@geosales.my.id",
+      "tipe": "masuk",
+      "tanggal": "2026-12-25",
+      "timestamp_iso": "2026-12-25T01:15:00.000Z",
+      "latitude": -6.29214,
+      "longitude": 106.80912,
+      "accuracy_meters": 15,
+      "alamat_ringkas": "Cilandak Barat, Jakarta Selatan",
+      "status_kerja": "kunjungan",
+      "foto_url": "/gambar/logo/sales-red.webp",
+      "foto_file_id": "sample-pres-001",
+      "foto_file_name": "sample-absen-masuk.png",
+      "catatan": "Berangkat kunjungan klien PT Nusantara Logistik Terpadu.",
+      "created_at_iso": "2026-12-25T01:15:00.000Z"
+    },
+    {
+      "id": "pres-sample-002",
+      "mitra_id": "mitra-gmg",
+      "user_id": "usr-temp-dev-sales",
+      "user_nama": "Sales Preview (Dev)",
+      "user_email": "sales@geosales.my.id",
+      "tipe": "pulang",
+      "tanggal": "2026-12-25",
+      "timestamp_iso": "2026-12-25T06:35:00.000Z",
+      "latitude": -6.29945,
+      "longitude": 107.15632,
+      "accuracy_meters": 16,
+      "alamat_ringkas": "Jababeka, Cikarang Utara, Kab. Bekasi",
+      "status_kerja": "kunjungan",
+      "foto_url": "/gambar/logo/sales-red.webp",
+      "foto_file_id": "sample-pres-002",
+      "foto_file_name": "sample-absen-pulang.png",
+      "catatan": "Selesai rangkaian kunjungan Jakarta Selatan, Bekasi Selatan, dan Cikarang.",
+      "created_at_iso": "2026-12-25T06:35:00.000Z"
+    }
+  ]
+}

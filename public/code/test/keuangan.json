@@ -1,0 +1,60 @@
+{
+  "deskripsi": "Seed contoh transaksi keuangan. Kolom url_bukti_imagekit & id_berkas_imagekit otomatis terisi saat mengunggah bukti lewat ImageKit.io.",
+  "diperbarui_pada": "2026-12-19T06:00:00.000Z",
+  "keuangan": [
+    {
+      "id": "fin-seed-rencana-legal",
+      "mitra_id": "mitra-gmg",
+      "tanggal": "2026-12-15",
+      "jenis": "rencana",
+      "kategori_pos": "Biaya Legal & Pajak",
+      "divisi": "korporat",
+      "deskripsi": "Alokasi Reaktivasi PKP, e-Faktur & Penyesuaian KBLI OSS RBA",
+      "nominal_rp": 15000000,
+      "referensi_dokumen": "BUD-2027-LEG-01",
+      "id_rencana": null,
+      "url_bukti_imagekit": null,
+      "nama_berkas_bukti": null,
+      "id_berkas_imagekit": null,
+      "dicatat_oleh_nama": "Harry Manaek Gultom",
+      "dibuat_pada": "2026-12-15T08:00:00.000Z",
+      "diperbarui_pada": "2026-12-15T08:00:00.000Z"
+    },
+    {
+      "id": "fin-seed-keluar-notaris",
+      "mitra_id": "mitra-gmg",
+      "tanggal": "2026-12-17",
+      "jenis": "pengeluaran",
+      "kategori_pos": "Biaya Legal & Pajak",
+      "divisi": "korporat",
+      "deskripsi": "DP Jasa Notaris & Pengecekan Beneficial Ownership AHU",
+      "nominal_rp": 3500000,
+      "referensi_dokumen": "INV-NOT-2026-014",
+      "id_rencana": "fin-seed-rencana-legal",
+      "url_bukti_imagekit": null,
+      "nama_berkas_bukti": null,
+      "id_berkas_imagekit": null,
+      "dicatat_oleh_nama": "Tim Keuangan & Administrasi",
+      "dibuat_pada": "2026-12-17T10:15:00.000Z",
+      "diperbarui_pada": "2026-12-17T10:15:00.000Z"
+    },
+    {
+      "id": "fin-seed-masuk-dp-ruangkarya",
+      "mitra_id": "mitra-gmg",
+      "tanggal": "2026-12-18",
+      "jenis": "pemasukan",
+      "kategori_pos": "Proyek / PO Klien",
+      "divisi": "ruangkarya",
+      "deskripsi": "DP 50% SPK Signage & Huruf Timbul Outlet BSD — Kopi Ruang Group",
+      "nominal_rp": 47500000,
+      "referensi_dokumen": "INV-GMG-2026-001",
+      "id_rencana": null,
+      "url_bukti_imagekit": null,
+      "nama_berkas_bukti": null,
+      "id_berkas_imagekit": null,
+      "dicatat_oleh_nama": "Tim Keuangan & Administrasi",
+      "dibuat_pada": "2026-12-18T13:40:00.000Z",
+      "diperbarui_pada": "2026-12-18T13:40:00.000Z"
+    }
+  ]
+}
