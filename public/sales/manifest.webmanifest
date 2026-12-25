@@ -1,0 +1,39 @@
+{
+  "id": "/sales",
+  "name": "Geo Mitra Sales Field",
+  "short_name": "GMS Sales",
+  "description": "Aplikasi kerja lapangan tim sales Geo Mitra Sales (PT Galaksi Mitra Gemilang) untuk presensi, rute kunjungan, database klien, dan penawaran harga.",
+  "lang": "id",
+  "dir": "ltr",
+  "start_url": "/sales",
+  "scope": "/sales",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#dc0003",
+  "background_color": "#dc0003",
+  "categories": [
+    "business",
+    "productivity",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "/icons/sales-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/sales-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/sales-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
