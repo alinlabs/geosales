@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+/* Scrollbar terkandung pada area layout agar tidak melewati header */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+*::-webkit-scrollbar:horizontal {
+  display: none;
+  height: 0;
+}
+
+.overflow-x-auto:not(.overflow-y-auto):not(.overflow-auto):not(.gmg-keep-x-scrollbar) {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.overflow-x-auto:not(.overflow-y-auto):not(.overflow-auto):not(.gmg-keep-x-scrollbar)::-webkit-scrollbar {
+  display: none;
+  height: 0;
+}
+
+.gmg-layout-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--warna-border-kuat, #404957) transparent;
+}
+
+.gmg-layout-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 0;
+}
+
+.gmg-layout-scroll::-webkit-scrollbar:horizontal {
+  display: none;
+  height: 0;
+}
+
+.gmg-layout-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.gmg-layout-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--warna-border-kuat, #404957);
+  border-radius: 9999px;
+}
+
+.gmg-layout-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: var(--warna-aksen-emas, #e10104);
+}
+
+input:not([type="checkbox"]):not([type="radio"]):focus,
+input:not([type="checkbox"]):not([type="radio"]):focus-visible,
+textarea:focus,
+textarea:focus-visible,
+select:focus,
+select:focus-visible {
+  outline: none;
+}

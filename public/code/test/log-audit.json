@@ -1,0 +1,18 @@
+{
+  "deskripsi": "Contoh awal log audit aktivitas panel admin GMG.",
+  "diperbarui_pada": "2026-12-19T06:00:00.000Z",
+  "log_audit": [
+    {
+      "id": "aud-seed-001",
+      "mitra_id": "mitra-gmg",
+      "id_pelaku": "usr-gmg-direktur",
+      "email_pelaku": "pt.gmg.id@gmail.com",
+      "peran_pelaku": "super_admin",
+      "aksi": "INISIALISASI_SKEMA_DATABASE",
+      "jenis_sumber_daya": "sistem",
+      "id_sumber_daya": "schema-v1",
+      "detail_json": "{\"keterangan\":\"Inisialisasi awal database SQL Cloudflare D1 GMG\"}",
+      "dibuat_pada": "2026-12-19T06:00:00.000Z"
+    }
+  ]
+}
