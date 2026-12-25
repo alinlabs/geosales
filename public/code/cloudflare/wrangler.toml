@@ -1,0 +1,31 @@
+# ============================================================================
+# Konfigurasi Cloudflare Worker — Portal Admin PT Galaksi Mitra Gemilang (GMG)
+# ============================================================================
+# Endpoint Worker : https://web.pt-gmg-id.workers.dev
+# Database D1     : database-gmg (ID: d8b2e011-e16e-4c31-a43f-0dfabb3c9598)
+# Binding D1      : D1 (Production & Previews)
+#
+# JANGAN menaruh nilai secret/private key di dalam file ini!
+# Atur secret di Cloudflare Dashboard atau jalankan:
+#   npx wrangler secret put GOOGLE_APPS_SCRIPT_URL
+#   npx wrangler secret put IMAGEKIT_PRIVATE_KEY
+#   npx wrangler secret put SESSION_SECRET
+
+name = "web"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+# Binding Database Cloudflare D1 (sesuai Cloudflare Dashboard: Variable name = D1)
+[[d1_databases]]
+binding = "D1"
+database_name = "database-gmg"
+database_id = "d8b2e011-e16e-4c31-a43f-0dfabb3c9598"
+preview_database_id = "d8b2e011-e16e-4c31-a43f-0dfabb3c9598"
+
+# Variabel NON-RAHASIA (aman disimpan di wrangler.toml)
+[vars]
+ALLOWED_ORIGINS = "https://geosales.my.id,https://admin.geosales.my.id,https://dev.geosales.my.id,https://official.geosales.my.id,https://geomitrasales.vercel.app,https://web.pt-gmg-id.workers.dev,http://localhost:3000"
+GOOGLE_DRIVE_FOLDER_ID = ""
+IMAGEKIT_PUBLIC_KEY = ""
+IMAGEKIT_UPLOAD_FOLDER = "/gmg-portal"
+IMAGEKIT_URL_ENDPOINT = "https://ik.imagekit.io/GANTI_ID_IMAGEKIT_ANDA"

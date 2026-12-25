@@ -1,0 +1,39 @@
+{
+  "id": "/admin",
+  "name": "Geo Mitra Sales Admin",
+  "short_name": "GMS Admin",
+  "description": "Portal manajemen internal Geo Mitra Sales (PT Galaksi Mitra Gemilang) untuk operasional, keuangan, dokumen, database mitra, dan CMS.",
+  "lang": "id",
+  "dir": "ltr",
+  "start_url": "/admin",
+  "scope": "/admin",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#dc0003",
+  "background_color": "#ffffff",
+  "categories": [
+    "business",
+    "productivity",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "/icons/admin-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/admin-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/admin-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
