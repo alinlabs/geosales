@@ -1,0 +1,90 @@
+{
+  "deskripsi": "Seed daftar periksa legalitas, pajak, dan rekening bank PT Galaksi Mitra Gemilang.",
+  "diperbarui_pada": "2026-12-19T06:00:00.000Z",
+  "daftar_periksa_legalitas": [
+    {
+      "id": "leg-akta-ahu",
+      "mitra_id": "mitra-gmg",
+      "komponen": "Akta & SK AHU",
+      "target_tindakan": "Cek pemblokiran Beneficial Ownership & kesesuaian susunan pengurus perusahaan.",
+      "penanggung_jawab": "Notaris / Direktur",
+      "tenggat_waktu": "Minggu 1",
+      "kondisi_awal": "Perlu Verifikasi Ulang",
+      "kondisi_saat_ini": "Perlu Verifikasi Ulang",
+      "status": "belum",
+      "catatan": "",
+      "diperbarui_oleh_email": null,
+      "diperbarui_pada": "2026-12-19T06:00:00.000Z"
+    },
+    {
+      "id": "leg-nib-oss",
+      "mitra_id": "mitra-gmg",
+      "komponen": "NIB & OSS RBA",
+      "target_tindakan": "Migrasi ke OSS RBA & perbarui kode KBLI (IT System Integrator serta Interior/Signage).",
+      "penanggung_jawab": "Admin / Konsultan",
+      "tenggat_waktu": "Minggu 1",
+      "kondisi_awal": "Migrasi & Update KBLI",
+      "kondisi_saat_ini": "Migrasi & Update KBLI",
+      "status": "belum",
+      "catatan": "",
+      "diperbarui_oleh_email": null,
+      "diperbarui_pada": "2026-12-19T06:00:00.000Z"
+    },
+    {
+      "id": "leg-npwp",
+      "mitra_id": "mitra-gmg",
+      "komponen": "Status NPWP Badan",
+      "target_tindakan": "Periksa status di DJP Online / Coretax dan lakukan reaktivasi bila berstatus Non-Efektif (NE).",
+      "penanggung_jawab": "Konsultan Pajak",
+      "tenggat_waktu": "Minggu 1",
+      "kondisi_awal": "Cek Status DJP / Coretax",
+      "kondisi_saat_ini": "Cek Status DJP / Coretax",
+      "status": "belum",
+      "catatan": "",
+      "diperbarui_oleh_email": null,
+      "diperbarui_pada": "2026-12-19T06:00:00.000Z"
+    },
+    {
+      "id": "leg-pkp-efaktur",
+      "mitra_id": "mitra-gmg",
+      "komponen": "Status PKP & e-Faktur",
+      "target_tindakan": "Perbarui Sertifikat Elektronik & pastikan akses aplikasi Faktur Pajak siap menerbitkan invoice resmi.",
+      "penanggung_jawab": "Konsultan Pajak",
+      "tenggat_waktu": "Minggu 2",
+      "kondisi_awal": "Pembaruan Sertifikat Elektronik",
+      "kondisi_saat_ini": "Pembaruan Sertifikat Elektronik",
+      "status": "belum",
+      "catatan": "",
+      "diperbarui_oleh_email": null,
+      "diperbarui_pada": "2026-12-19T06:00:00.000Z"
+    },
+    {
+      "id": "leg-spt",
+      "mitra_id": "mitra-gmg",
+      "komponen": "Tunggakan Lapor SPT",
+      "target_tindakan": "Audit kepatuhan & hitung potensi denda SPT Masa PPN serta SPT Tahunan Badan.",
+      "penanggung_jawab": "Konsultan Pajak",
+      "tenggat_waktu": "Minggu 2",
+      "kondisi_awal": "Audit Pelaporan SPT",
+      "kondisi_saat_ini": "Audit Pelaporan SPT",
+      "status": "belum",
+      "catatan": "",
+      "diperbarui_oleh_email": null,
+      "diperbarui_pada": "2026-12-19T06:00:00.000Z"
+    },
+    {
+      "id": "leg-bank-pt",
+      "mitra_id": "mitra-gmg",
+      "komponen": "Rekening Bank PT",
+      "target_tindakan": "Bawa Akta, SK AHU, NIB, NPWP, dan KTP pengurus ke bank untuk reaktivasi rekening korporat.",
+      "penanggung_jawab": "Direktur",
+      "tenggat_waktu": "Minggu 2",
+      "kondisi_awal": "Reaktivasi Rekening Perusahaan",
+      "kondisi_saat_ini": "Reaktivasi Rekening Perusahaan",
+      "status": "belum",
+      "catatan": "",
+      "diperbarui_oleh_email": null,
+      "diperbarui_pada": "2026-12-19T06:00:00.000Z"
+    }
+  ]
+}
