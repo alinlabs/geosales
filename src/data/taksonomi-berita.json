@@ -1,0 +1,39 @@
+{
+  "kategori": [
+    {
+      "slug": "sales-marketing",
+      "nama": "Sales & Marketing",
+      "deskripsi": "Strategi tenaga penjualan B2B/B2C, tata kelola media sosial (TikTok, Instagram, Facebook), serta kampanye Meta Ads, Google Ads, dan TikTok Ads.",
+      "layananSlugTerkait": "sales-marketing"
+    },
+    {
+      "slug": "software-ai-automation",
+      "nama": "Software & AI Automation",
+      "deskripsi": "Arsitektur website perusahaan, aplikasi web kustom, integrasi alur operasional, serta implementasi otomasi bisnis yang terukur.",
+      "layananSlugTerkait": "software-ai-automation"
+    },
+    {
+      "slug": "oem-white-label-tkdn",
+      "nama": "OEM, White Label & TKDN",
+      "deskripsi": "Fasilitasi kerja sama manufaktur PC All-in-One dan Interactive Flat Panel (IFP), kesiapan pengadaan, serta pembaruan regulasi TKDN.",
+      "layananSlugTerkait": "oem-white-label-tkdn"
+    },
+    {
+      "slug": "wawasan-industri",
+      "nama": "Wawasan Industri & Tata Kelola",
+      "deskripsi": "Catatan pengadaan, kepatuhan operasional B2B, keamanan informasi, dan perkembangan transformasi digital organisasi di Indonesia.",
+      "layananSlugTerkait": null
+    }
+  ],
+  "tags": [
+    { "slug": "direct-sales", "nama": "Direct Sales" },
+    { "slug": "social-media", "nama": "Social Media" },
+    { "slug": "paid-ads", "nama": "Paid Ads" },
+    { "slug": "aplikasi-web", "nama": "Aplikasi Web" },
+    { "slug": "ai-automation", "nama": "AI Automation" },
+    { "slug": "pc-all-in-one", "nama": "PC All-in-One" },
+    { "slug": "interactive-flat-panel", "nama": "Interactive Flat Panel" },
+    { "slug": "tkdn", "nama": "TKDN & P3DN" },
+    { "slug": "pengadaan-b2b", "nama": "Pengadaan B2B" }
+  ]
+}
