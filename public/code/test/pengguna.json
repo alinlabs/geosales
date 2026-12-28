@@ -1,0 +1,30 @@
+{
+  "deskripsi": "Seed data tepat 2 pengguna login GMG: gmg@admin (super_admin) dan gmg@sales (sales). Seluruh kata sandi disimpan hanya sebagai hash PBKDF2-SHA256.",
+  "diperbarui_pada": "2026-12-24T07:26:00.000Z",
+  "pengguna": [
+    {
+      "id": "usr-gmg-direktur",
+      "mitra_id": "mitra-gmg",
+      "email": "pt.gmg.id@gmail.com",
+      "username": "gmg@admin",
+      "nama_lengkap": "Harry Manaek Gultom",
+      "kata_sandi_hash": "pbkdf2_sha256$100000$bd0b3e358ee774f67ce570c48e265a3e$b64c1db99c3eb464f4df6888a4354126923f74f578d8146b18770cea8088ec32",
+      "peran": "super_admin",
+      "aktif": 1,
+      "dibuat_pada": "2026-12-01T08:00:00.000Z",
+      "diperbarui_pada": "2026-12-24T07:26:00.000Z"
+    },
+    {
+      "id": "usr-gmg-sales",
+      "mitra_id": "mitra-gmg",
+      "email": "sales.gmg.id@gmail.com",
+      "username": "gmg@sales",
+      "nama_lengkap": "Tim Sales & Kemitraan B2B",
+      "kata_sandi_hash": "pbkdf2_sha256$100000$b7599535879d5adca3a1946a3f22989f$7bdf0361540eb01dc43c069496556406fd73301cefc8fe217b5b633f298de6ed",
+      "peran": "sales",
+      "aktif": 1,
+      "dibuat_pada": "2026-12-03T08:00:00.000Z",
+      "diperbarui_pada": "2026-12-24T07:26:00.000Z"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+-- ============================================================================
+-- SEED DATA: legalitas
+-- PT Galaksi Mitra Gemilang (GMG) — Cloudflare D1 / SQLite (Multi-Tenant)
+-- Berkas pasangan JSON: public/code/test/legalitas.json
+-- Langsung siap pakai tanpa file migrasi terpisah (seluruh kolom terbaru
+-- termasuk mitra_id sudah langsung ada di file seed ini).
+-- ============================================================================
+
+PRAGMA foreign_keys = ON;
+-- Jaminan idempoten agar tidak error FK mitra_id jika dijalankan terpisah sebelum seed-mitra.sql
+INSERT OR IGNORE INTO mitra (id, mitra_id, jenis_mitra, kode_mitra, nama_mitra, kategori_utama, tingkat_kemitraan, status_kerjasama, kota_negara, dibuat_oleh_nama, dibuat_pada, diperbarui_pada)
+VALUES ('mitra-gmg', 'mitra-gmg', 'perusahaan_klien', 'GMG', 'PT Galaksi Mitra Gemilang (GMG)', 'Perusahaan Induk Ekosistem Platform', 'perusahaan_induk', 'prioritas', 'Kota Jakarta Selatan', 'Sistem GMG', '2026-12-01T08:00:00.000Z', '2026-12-24T07:26:00.000Z');
+
+-- Tabel: daftar_periksa_legalitas (6 baris)
+INSERT OR REPLACE INTO daftar_periksa_legalitas (id, mitra_id, komponen, target_tindakan, penanggung_jawab, tenggat_waktu, kondisi_awal, kondisi_saat_ini, status, catatan, diperbarui_oleh_email, diperbarui_pada) VALUES ('leg-akta-ahu', 'mitra-gmg', 'Akta & SK AHU', 'Cek pemblokiran Beneficial Ownership & kesesuaian susunan pengurus perusahaan.', 'Notaris / Direktur', 'Minggu 1', 'Perlu Verifikasi Ulang', 'Perlu Verifikasi Ulang', 'belum', '', NULL, '2026-12-19T06:00:00.000Z');
+INSERT OR REPLACE INTO daftar_periksa_legalitas (id, mitra_id, komponen, target_tindakan, penanggung_jawab, tenggat_waktu, kondisi_awal, kondisi_saat_ini, status, catatan, diperbarui_oleh_email, diperbarui_pada) VALUES ('leg-nib-oss', 'mitra-gmg', 'NIB & OSS RBA', 'Migrasi ke OSS RBA & perbarui kode KBLI (IT System Integrator serta Interior/Signage).', 'Admin / Konsultan', 'Minggu 1', 'Migrasi & Update KBLI', 'Migrasi & Update KBLI', 'belum', '', NULL, '2026-12-19T06:00:00.000Z');
+INSERT OR REPLACE INTO daftar_periksa_legalitas (id, mitra_id, komponen, target_tindakan, penanggung_jawab, tenggat_waktu, kondisi_awal, kondisi_saat_ini, status, catatan, diperbarui_oleh_email, diperbarui_pada) VALUES ('leg-npwp', 'mitra-gmg', 'Status NPWP Badan', 'Periksa status di DJP Online / Coretax dan lakukan reaktivasi bila berstatus Non-Efektif (NE).', 'Konsultan Pajak', 'Minggu 1', 'Cek Status DJP / Coretax', 'Cek Status DJP / Coretax', 'belum', '', NULL, '2026-12-19T06:00:00.000Z');
+INSERT OR REPLACE INTO daftar_periksa_legalitas (id, mitra_id, komponen, target_tindakan, penanggung_jawab, tenggat_waktu, kondisi_awal, kondisi_saat_ini, status, catatan, diperbarui_oleh_email, diperbarui_pada) VALUES ('leg-pkp-efaktur', 'mitra-gmg', 'Status PKP & e-Faktur', 'Perbarui Sertifikat Elektronik & pastikan akses aplikasi Faktur Pajak siap menerbitkan invoice resmi.', 'Konsultan Pajak', 'Minggu 2', 'Pembaruan Sertifikat Elektronik', 'Pembaruan Sertifikat Elektronik', 'belum', '', NULL, '2026-12-19T06:00:00.000Z');
+INSERT OR REPLACE INTO daftar_periksa_legalitas (id, mitra_id, komponen, target_tindakan, penanggung_jawab, tenggat_waktu, kondisi_awal, kondisi_saat_ini, status, catatan, diperbarui_oleh_email, diperbarui_pada) VALUES ('leg-spt', 'mitra-gmg', 'Tunggakan Lapor SPT', 'Audit kepatuhan & hitung potensi denda SPT Masa PPN serta SPT Tahunan Badan.', 'Konsultan Pajak', 'Minggu 2', 'Audit Pelaporan SPT', 'Audit Pelaporan SPT', 'belum', '', NULL, '2026-12-19T06:00:00.000Z');
+INSERT OR REPLACE INTO daftar_periksa_legalitas (id, mitra_id, komponen, target_tindakan, penanggung_jawab, tenggat_waktu, kondisi_awal, kondisi_saat_ini, status, catatan, diperbarui_oleh_email, diperbarui_pada) VALUES ('leg-bank-pt', 'mitra-gmg', 'Rekening Bank PT', 'Bawa Akta, SK AHU, NIB, NPWP, dan KTP pengurus ke bank untuk reaktivasi rekening korporat.', 'Direktur', 'Minggu 2', 'Reaktivasi Rekening Perusahaan', 'Reaktivasi Rekening Perusahaan', 'belum', '', NULL, '2026-12-19T06:00:00.000Z');

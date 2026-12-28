@@ -1,0 +1,212 @@
+[
+  {
+    "id": "layanan-sales-marketing",
+    "urutan": 1,
+    "slug": "sales-marketing",
+    "nama": "Sales & Marketing",
+    "ringkasan": "SMS (Sales Management System) berkonsep hybrid yang memadukan tim sales lapangan (offline team) dengan sistem penjualan & pemasaran digital (online system) secara terintegrasi.",
+    "konteksKebutuhan": "Banyak perusahaan memiliki tantangan menyelaraskan eksekusi tim sales lapangan dengan aktivitas pemasaran digital yang berjalan terpisah. Melalui SMS (Sales Management System) hybrid, GMG menyediakan dukungan tenaga penjualan offline sekaligus sistem online terintegrasi agar alur prospek hingga closing terpantau rapi.",
+    "cakupan": [
+      "SMS Hybrid — Offline Team: penyediaan dan penempatan tenaga direct sales lapangan sesuai bidang industri",
+      "SMS Hybrid — Online System: sistem digitalisasi penjualan untuk memantau prospek, aktivitas kunjungan, dan pipeline",
+      "Social Media & Paid Ads: pengelolaan TikTok, Facebook, Instagram serta Meta Ads, Google Ads, dan TikTok Ads"
+    ],
+    "fiturSpesifik": [
+      {
+        "judul": "SMS Hybrid: Offline Team & Online System",
+        "deskripsi": "Integrasi tim direct sales lapangan (offline) dengan platform digital SMS (online) agar pelaporan aktivitas, tindak lanjut prospek, dan evaluasi target penjualan berjalan satu pintu.",
+        "saluran": ["Offline Sales Team", "Online SMS System"]
+      },
+      {
+        "judul": "Pengelolaan Media Sosial",
+        "deskripsi": "Perencanaan kalender konten, penulisan narasi, pengelolaan akun harian, dan penyesuaian format kreatif agar relevan dengan audiens tiap platform.",
+        "saluran": ["TikTok", "Facebook", "Instagram"]
+      },
+      {
+        "judul": "Kampanye Periklanan Digital",
+        "deskripsi": "Penyiapan struktur kampanye, segmentasi audiens, pemantauan anggaran iklan, optimasi materi, serta pelaporan berkala sesuai cakupan kerja yang disepakati.",
+        "saluran": ["Meta Ads", "Google Ads", "TikTok Ads"]
+      }
+    ],
+    "alurKerja": [
+      {
+        "langkah": "01",
+        "judul": "Pemetaan Profil & Sasaran Penjualan",
+        "deskripsi": "Meninjau karakteristik produk/layanan, target wilayah, kebutuhan tim sales offline, maupun kanal pemasaran digital."
+      },
+      {
+        "langkah": "02",
+        "judul": "Penetapan Ruang Lingkup SMS Hybrid",
+        "deskripsi": "Menyepakati kompetensi tenaga sales lapangan, konfigurasi sistem SMS online, pembagian kanal sosial/iklan, dan indikator pemantauan kerja."
+      },
+      {
+        "langkah": "03",
+        "judul": "Penempatan & Eksekusi Terintegrasi",
+        "deskripsi": "Menjalankan operasional tim sales offline bersamaan dengan sistem pelacakan online, pengelolaan media sosial, dan kampanye iklan digital."
+      },
+      {
+        "langkah": "04",
+        "judul": "Evaluasi Berkala & Penyesuaian",
+        "deskripsi": "Menyusun laporan aktivitas lapangan serta metrik kampanye aktual melalui sistem sebagai dasar optimasi tim dan saluran."
+      }
+    ],
+    "keluaranRealistis": [
+      "Sinergi tim direct sales offline dan sistem digital SMS yang terstruktur sesuai alur penjualan klien.",
+      "Pengelolaan terarah pada kanal TikTok, Facebook, Instagram, Meta Ads, Google Ads, dan TikTok Ads.",
+      "Laporan perkembangan aktivitas penjualan dan kampanye iklan secara berkala untuk evaluasi objektif."
+    ],
+    "sasaranOrganisasi": [
+      "Distributor dan prinsipal yang memperluas cakupan penjualan lapangan berbasis sistem digital",
+      "UMKM dan startup yang membangun mesin akuisisi penjualan hybrid (offline & online)",
+      "Perusahaan swasta yang membutuhkan dukungan tim sales, sistem SMS, dan kampanye iklan terkoordinasi"
+    ],
+    "prasyaratAtauBatasan": [
+      "GMG tidak menjanjikan angka penjualan, konversi, atau ROAS tertentu tanpa kesepakatan kontrak, anggaran iklan aktual, dan data historis.",
+      "Anggaran media/iklan pada platform (Meta, Google, TikTok) dialokasikan secara transparan sesuai kesepakatan."
+    ],
+    "catatanLingkup": null,
+    "seoTitle": "SMS Hybrid, Direct Sales & Paid Ads — PT GMG",
+    "seoDescription": "Optimalkan penjualan lewat SMS (Sales Management System) hybrid: tim direct sales offline terpadu sistem online, sosial media & Meta/Google/TikTok Ads.",
+    "status": "published"
+  },
+  {
+    "id": "layanan-software-ai",
+    "urutan": 2,
+    "slug": "software-ai-automation",
+    "nama": "Software & AI Automation",
+    "ringkasan": "Pengembangan DMS (Digital Management System) berbasis web yang fleksibel dan dapat dikustomisasi (gabungan CRM, HRIS, Finance, dll.) serta produk HRIS khusus SDM yang kompleks.",
+    "konteksKebutuhan": "Sebagian perusahaan memerlukan satu sistem internal web terpadu (DMS) yang bisa dikustomisasi sesuai alur kerja unik—menggabungkan CRM, HRIS, Finance, atau modul operasional lainnya. Di sisi lain, perusahaan dengan kebutuhan kepegawaian mendalam memerlukan produk HRIS terpisah yang fokus menangani kompleksitas SDM secara menyeluruh.",
+    "cakupan": [
+      "DMS (Digital Management System): sistem internal web custom yang dapat menggabungkan CRM, HRIS, Finance, dan modul operasional lainnya",
+      "HRIS: produk manajemen SDM terpisah dan spesifik untuk administrasi kepegawaian, absensi, shift, cuti, dan kebutuhan HR kompleks",
+      "Integrasi, otomasi alur kerja, pengujian, implementasi, dan pemeliharaan berkelanjutan"
+    ],
+    "fiturSpesifik": [
+      {
+        "judul": "DMS (Digital Management System)",
+        "deskripsi": "Sistem internal web kustom dengan lingkup luas yang disesuaikan kebutuhan perusahaan—mulai dari gabungan modul CRM, HRIS, Finance, manajemen aset, hingga portal operasional.",
+        "saluran": ["Web Custom Terpadu", "Multi-Modul Operasional"]
+      },
+      {
+        "judul": "HRIS (Human Resource Information System)",
+        "deskripsi": "Produk HRIS terpisah yang dirancang khusus dan mendalam untuk bidang SDM/HR, mulai dari absensi terintegrasi, jadwal shift kompleks, cuti, hingga administrasi kepegawaian.",
+        "saluran": ["Produk Khusus SDM", "Skala Kompleks"]
+      },
+      {
+        "judul": "Otomasi Alur Kerja & Pemeliharaan",
+        "deskripsi": "Identifikasi proses berulang yang layak diotomatisasi, pengujian fungsional dan keamanan, peluncuran bertahap, serta dukungan pemeliharaan sesuai cakupan proyek.",
+        "saluran": ["Otomasi Proses", "Dukungan Teknis"]
+      }
+    ],
+    "alurKerja": [
+      {
+        "langkah": "01",
+        "judul": "Konsultasi & Audit Alur Operasional",
+        "deskripsi": "Memetakan apakah organisasi membutuhkan DMS terpadu lintas divisi, produk HRIS khusus SDM, atau keduanya."
+      },
+      {
+        "langkah": "02",
+        "judul": "Perancangan Arsitektur & Modul",
+        "deskripsi": "Menyusun struktur modul, model data, peran pengguna, serta ruang lingkup kustomisasi dan jadwal rilis yang realistis."
+      },
+      {
+        "langkah": "03",
+        "judul": "Pengembangan & Pengujian",
+        "deskripsi": "Membangun modul DMS atau mengonfigurasi HRIS secara bertahap disertai pengujian fungsional, responsivitas, validasi data, dan aksesibilitas."
+      },
+      {
+        "langkah": "04",
+        "judul": "Implementasi & Pemeliharaan",
+        "deskripsi": "Pendampingan peluncuran, serah terima dokumentasi, pelatihan tim, dan pemeliharaan berkelanjutan sesuai kontrak layanan."
+      }
+    ],
+    "keluaranRealistis": [
+      "DMS (Digital Management System) berbasis web yang dirancang khusus sesuai proses bisnis dan gabungan modul perusahaan.",
+      "Implementasi produk HRIS khusus SDM untuk mengelola kompleksitas kepegawaian secara terstruktur.",
+      "Kontrol akses dan pemisahan peran pengguna yang jelas pada sistem operasional."
+    ],
+    "sasaranOrganisasi": [
+      "UMKM dan startup yang mendigitalkan operasional internal dalam satu sistem web DMS",
+      "Perusahaan menengah hingga korporasi dengan kebutuhan gabungan CRM, HRIS, dan Finance yang fleksibel",
+      "Organisasi dengan tim karyawan besar/shift yang memerlukan produk HRIS terpisah dan kompleks"
+    ],
+    "prasyaratAtauBatasan": [
+      "Kebutuhan integrasi pihak ketiga (API/layanan eksternal) bergantung pada ketersediaan akses dan dokumentasi sistem tujuan.",
+      "Ketentuan pemeliharaan pasca-rilis ditetapkan terpisah berdasarkan ruang lingkup proyek."
+    ],
+    "catatanLingkup": null,
+    "seoTitle": "DMS Kustom & HRIS Khusus SDM — PT GMG",
+    "seoDescription": "Bangun DMS (Digital Management System) web custom lintas modul (CRM, HRIS, Finance) serta implementasi produk HRIS terpisah untuk kebutuhan SDM kompleks.",
+    "status": "published"
+  },
+  {
+    "id": "layanan-oem-tkdn",
+    "urutan": 3,
+    "slug": "oem-white-label-tkdn",
+    "nama": "OEM, White Label & TKDN",
+    "ringkasan": "Penyediaan IT Produk khususnya PC All In One dan Interactive Flat Panel (IFP) dengan dukungan opsi TKDN maupun OEM/White Label, serta pendampingan koordinasi TKDN.",
+    "konteksKebutuhan": "Perusahaan, institusi, dan pemilik merek lokal membutuhkan pasokan perangkat keras PC All In One dan Interactive Flat Panel (IFP) yang andal—baik unit siap pakai maupun bermerek sendiri (OEM/White Label), termasuk kesiapan administratif terkait opsi TKDN.",
+    "cakupan": [
+      "IT Produk: penjualan PC All In One dan Interactive Flat Panel (IFP) untuk kebutuhan korporasi maupun institusi",
+      "Opsi TKDN & OEM: fasilitasi pengembangan produk bermerek sendiri (OEM/White Label) bersama pabrikan",
+      "Pendampingan persiapan koordinasi dan administrasi proses TKDN"
+    ],
+    "fiturSpesifik": [
+      {
+        "judul": "Lini Produk PC All-in-One & IFP",
+        "deskripsi": "Penjualan unit PC All In One dan layar interaktif Interactive Flat Panel (IFP) sesuai spesifikasi pengadaan swasta, kampus, maupun institusi pemerintahan.",
+        "saluran": ["PC All In One", "Interactive Flat Panel (IFP)"]
+      },
+      {
+        "judul": "Skema OEM & White Label",
+        "deskripsi": "Menjembatani komunikasi kebutuhan spesifikasi, kesiapan lini produksi, hingga penyesuaian identitas merek antara pabrikan dan pemilik merek lokal.",
+        "saluran": ["Skema OEM", "Opsi TKDN & White Label"]
+      },
+      {
+        "judul": "Pendampingan Administrasi TKDN",
+        "deskripsi": "Bantuan persiapan alur koordinasi serta kelengkapan berkas pendukung dalam proses pengurusan TKDN produk bersama pihak terkait.",
+        "saluran": ["Koordinasi Persiapan", "Kelengkapan Administrasi"]
+      }
+    ],
+    "alurKerja": [
+      {
+        "langkah": "01",
+        "judul": "Penyelarasan Kebutuhan Produk & Opsi TKDN/OEM",
+        "deskripsi": "Mendiskusikan kebutuhan unit PC All In One atau IFP, rencana volume, spesifikasi teknis, serta pilihan unit TKDN atau OEM."
+      },
+      {
+        "langkah": "02",
+        "judul": "Koordinasi Pengadaan & Lini Pabrikan",
+        "deskripsi": "Menyelaraskan kesiapan stok unit atau koordinasi bersama pabrikan untuk kustomisasi merek dan produksi OEM/White Label."
+      },
+      {
+        "langkah": "03",
+        "judul": "Pendampingan Persiapan Dokumen TKDN",
+        "deskripsi": "Membantu menyusun kelengkapan administratif serta alur koordinasi persiapan pengajuan proses TKDN."
+      },
+      {
+        "langkah": "04",
+        "judul": "Pengiriman & Tindak Lanjut Pengadaan",
+        "deskripsi": "Memantau kesiapan pengiriman unit dan tindak lanjut administrasi sesuai kesepakatan antar pihak."
+      }
+    ],
+    "keluaranRealistis": [
+      "Pasokan unit PC All In One dan Interactive Flat Panel (IFP) sesuai spesifikasi kerja klien.",
+      "Koordinasi terarah antara pemilik merek dan pabrikan untuk opsi OEM/White Label.",
+      "Pendampingan administratif dalam proses koordinasi TKDN secara transparan."
+    ],
+    "sasaranOrganisasi": [
+      "Perusahaan dan institusi yang membutuhkan pengadaan PC All In One serta Interactive Flat Panel (IFP)",
+      "Pemilik merek teknologi yang ingin menghadirkan lini PC All In One atau IFP dengan skema OEM/TKDN",
+      "Mitra pengadaan swasta maupun pemasok kebutuhan sektor institusi/pemerintahan"
+    ],
+    "prasyaratAtauBatasan": [
+      "GMG bertindak sebagai penghubung dan pendamping proses koordinasi, bukan lembaga sertifikasi atau penilai resmi TKDN.",
+      "Penilaian, verifikasi lapangan, penentuan nilai persentase, dan penerbitan sertifikat TKDN resmi sepenuhnya dilakukan oleh otoritas serta lembaga survei yang berwenang."
+    ],
+    "catatanLingkup": "GMG berperan sebagai fasilitator dan pendamping koordinasi proses. Penilaian serta penerbitan sertifikat TKDN resmi dilakukan oleh otoritas dan lembaga yang berwenang.",
+    "seoTitle": "IT Produk PC AIO, IFP, OEM & TKDN — PT GMG",
+    "seoDescription": "Penjualan PC All In One & Interactive Flat Panel (IFP) termasuk opsi TKDN dan OEM/White Label, lengkap dengan pendampingan koordinasi administrasi TKDN.",
+    "status": "published"
+  }
+]

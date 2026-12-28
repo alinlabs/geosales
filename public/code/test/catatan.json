@@ -1,0 +1,33 @@
+{
+  "deskripsi": "Seed catatan umum internal. Array lampiran_gambar_catatan akan menampung metadata url_imagekit & id_berkas_imagekit saat unggahan gambar aktif.",
+  "diperbarui_pada": "2026-12-19T06:00:00.000Z",
+  "catatan": [
+    {
+      "id": "cat-seed-001",
+      "mitra_id": "mitra-gmg",
+      "judul": "Koordinasi Reaktivasi Rekening PT & Persiapan e-Faktur",
+      "kategori": "Rapat & Koordinasi",
+      "isi": "Pastikan seluruh salinan Akta Pendirian, SK AHU terbaru, NIB OSS RBA, NPWP Badan, dan KTP pengurus sudah diarsipkan di G-Drive sebelum jadwal kunjungan bank dan konsultan pajak.",
+      "disematkan": 1,
+      "status": "terbuka",
+      "id_penulis": "usr-gmg-direktur",
+      "nama_penulis": "Harry Manaek Gultom",
+      "dibuat_pada": "2026-12-16T09:00:00.000Z",
+      "diperbarui_pada": "2026-12-16T09:00:00.000Z"
+    },
+    {
+      "id": "cat-seed-002",
+      "mitra_id": "mitra-gmg",
+      "judul": "Tindak Lanjut Penawaran IFP 75\" Yayasan Pelita Bangsa",
+      "kategori": "Tindak Lanjut Klien",
+      "isi": "Kirim revisi quotation bundel bracket & instalasi 6 unit IFP 75 inci paling lambat minggu ini dengan opsi termin pembayaran 2 tahap.",
+      "disematkan": 0,
+      "status": "terbuka",
+      "id_penulis": "usr-gmg-sales",
+      "nama_penulis": "Tim Sales & Kemitraan B2B",
+      "dibuat_pada": "2026-12-18T11:20:00.000Z",
+      "diperbarui_pada": "2026-12-18T11:20:00.000Z"
+    }
+  ],
+  "lampiran_gambar_catatan": []
+}
